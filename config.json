@@ -1,0 +1,8 @@
+{
+  "max_per_source": 100,
+  "delay_min": 1.0,
+  "delay_max": 3.0,
+  "use_proxy": true,
+  "log_dir": "logs",
+  "thread_timeout": 60
+}
