@@ -39,12 +39,14 @@ def clear():
 
 # ── Build spammer list ────────────────────────────────────────────────────────
 def build_spammers(config: dict, proxy_mgr):
-    from src.vn import (LongChauSpammer, BhxSpammer, PharmacitySpammer)
+    from src.vn import (LongChauSpammer, BhxSpammer, PharmacitySpammer, TgddSpammer, DienmayxanhSpammer)
 
     klasses = [
         LongChauSpammer,
         BhxSpammer,
         PharmacitySpammer,
+        TgddSpammer,
+        DienmayxanhSpammer,
     ]
     return [cls(proxy_manager=proxy_mgr, config=config) for cls in klasses]
 
@@ -56,7 +58,7 @@ BANNER = r"""
   ║           - noobie -                ║
   ╚══════════════════════════════════════╝
 
-  Sources: LongChau · BachHoaXanh · Pharmacity
+  Sources: LongChau · BachHoaXanh · Pharmacity · TGDD · DienmayXanh
 """
 
 # ── Main ─────────────────────────────────────────────────────────────────────

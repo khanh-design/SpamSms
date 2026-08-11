@@ -1,0 +1,37 @@
+2026-08-10 13:50:03.547 | INFO     | src.proxy_manager:__init__:15 - [ProxyManager] Loaded 2 proxies
+2026-08-10 13:50:04.295 | INFO     | src.engine:_task:23 - [Engine] Starting BachHoaXanh (VN)
+2026-08-10 13:50:04.965 | INFO     | src.engine:_task:23 - [Engine] Starting LongChau (VN)
+2026-08-10 13:50:05.374 | INFO     | src.engine:_task:23 - [Engine] Starting Pharmacity (VN)
+2026-08-10 13:50:05.905 | INFO     | src.engine:_task:23 - [Engine] Starting TGDD (VN)
+2026-08-10 13:50:08.448 | SUCCESS  | src.base:run:40 - [LongChau] #1 ✅ 0986445057
+2026-08-10 13:50:12.520 | SUCCESS  | src.base:run:40 - [BachHoaXanh] #1 ✅ 0986445057
+2026-08-10 13:50:25.320 | SUCCESS  | src.base:run:40 - [TGDD] #1 ✅ 0986445057
+2026-08-10 13:50:44.265 | DEBUG    | src.vn.pharmacity:send:135 - [Pharmacity] Error: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("input[placeholder='Nhập số điện thoại']").first
+    - locator resolved to <input value="" type="text" inputmode="numeric" placeholder="Nhập số điện thoại" class="w-full outline-none border border-border-medium focus:border-border-strong rounded-2xs font-normal text-content-neutral-strong placeholder:text-content-neutral-disabled text-lg p-4 h-13.5"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <img quality="100" loading="lazy" alt="0826 - Tuần lễ tri ân - Popup" class="h-[388px] w-[312px] rounded-[14px] md:h-[544px] md:w-[438px] md:rounded-[16px]" src="https://prod-cdn.pharmacity.io/e-com/images/banners/20260807022403-0-popup876x1096web.png?versionId=oVqJ6P9V3sIi5rERzAIYlEUmZdcidb55"/> from <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <img quality="100" loading="lazy" alt="0826 - Tuần lễ tri ân - Popup" class="h-[388px] w-[312px] rounded-[14px] md:h-[544px] md:w-[438px] md:rounded-[16px]" src="https://prod-cdn.pharmacity.io/e-com/images/banners/20260807022403-0-popup876x1096web.png?versionId=oVqJ6P9V3sIi5rERzAIYlEUmZdcidb55"/> from <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    51 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <img quality="100" loading="lazy" alt="0826 - Tuần lễ tri ân - Popup" class="h-[388px] w-[312px] rounded-[14px] md:h-[544px] md:w-[438px] md:rounded-[16px]" src="https://prod-cdn.pharmacity.io/e-com/images/banners/20260807022403-0-popup876x1096web.png?versionId=oVqJ6P9V3sIi5rERzAIYlEUmZdcidb55"/> from <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2026-08-10 13:50:44.265 | WARNING  | src.base:run:43 - [Pharmacity] #1 ❌ 0986445057
+2026-08-10 13:50:44.274 | INFO     | src.engine:_print_summary:54 - [Engine] Done. Total success=3/4 for 0986445057

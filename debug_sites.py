@@ -1,8 +1,8 @@
-"""Debug Pharmacity: check exactly what appears after clicking user icon."""
+"""Test DienmayXanh — same MWG platform as TGDD."""
 import time
 from playwright.sync_api import sync_playwright
 
-PHONE = "0986445057"
+PHONE = "0586522907"
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=["--no-sandbox","--disable-blink-features=AutomationControlled"])
@@ -12,35 +12,52 @@ with sync_playwright() as p:
     )
     ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
     page = ctx.new_page()
-    page.goto("https://www.pharmacity.vn/", wait_until="domcontentloaded", timeout=30000)
+
+    api_calls = []
+    def on_resp(resp):
+        u = resp.url
+        if "dienmayxanh" in u and not any(x in u for x in [".js",".css",".png",".jpg",".woff"]):
+            try: body = resp.text()[:400]
+            except: body = ""
+            api_calls.append({"s": resp.status, "u": u[:150], "b": body})
+    page.on("response", on_resp)
+
+    page.goto("https://www.dienmayxanh.com/", wait_until="domcontentloaded", timeout=20000)
+    time.sleep(4)
+
+    # Close popup banner (same MWG pattern as TGDD)
+    popup_close = page.locator(".popup-banner [class*='close']").first
+    if popup_close.count() > 0:
+        popup_close.click(force=True)
+        time.sleep(1)
+        print("Closed popup")
+
+    # Click Đăng nhập header button (same coords as TGDD ~757, 75)
+    page.mouse.click(757, 75)
     time.sleep(3)
-    page.screenshot(path="pmc_dbg1.png")
+    print(f"URL after click: {page.url}")
+    page.screenshot(path="dmx_login.png")
 
-    # Try clicking user icon
-    page.mouse.click(1245, 78)
-    time.sleep(3)
-    page.screenshot(path="pmc_dbg2.png")
+    # Fill phone
+    phone_inp = page.locator("input[type='tel']").first
+    print(f"Phone input visible: {phone_inp.count() > 0 and phone_inp.is_visible()}")
 
-    # Check ALL inputs
-    all_inputs = page.locator("input").all()
-    print(f"Total inputs: {len(all_inputs)}")
-    for i, inp in enumerate(all_inputs[:15]):
-        t = inp.get_attribute("type") or "?"
-        ph = inp.get_attribute("placeholder") or ""
-        name = inp.get_attribute("name") or ""
-        vis = inp.is_visible()
-        print(f"  [{i}] type={t} name='{name}' placeholder='{ph[:50]}' visible={vis}")
+    if phone_inp.count() > 0 and phone_inp.is_visible():
+        phone_inp.click()
+        phone_inp.type(PHONE, delay=50)
+        time.sleep(0.5)
+        btn = page.locator("button:has-text('TIẾP TỤC'), button:has-text('Tiếp tục')").first
+        if btn.count() > 0 and btn.is_visible():
+            btn.click()
+            print("Clicked Tiếp Tục")
+        time.sleep(5)
+        page.screenshot(path="dmx_after_submit.png")
 
-    # Check for dialog/modal
-    dialog = page.locator("[role='dialog'], [class*='modal'], [class*='Modal'], [class*='popup'], [class*='Popup']").first
-    print(f"\nDialog/modal found: {dialog.count() > 0}")
-
-    # Print page body text around login form
-    body = page.locator("body").inner_text()
-    for kw in ["điện thoại", "Số điện", "phone", "đăng nhập"]:
-        if kw.lower() in body.lower():
-            idx = body.lower().index(kw.lower())
-            print(f"\nFound '{kw}': {body[max(0,idx-20):idx+100]}")
+    otp_calls = [c for c in api_calls if any(k in c["u"].lower() for k in ["verify","otp","login","getverify","sessions","auth"])]
+    print(f"\nOTP/Auth calls ({len(otp_calls)}):")
+    for c in otp_calls[:10]:
+        print(f"  [{c['s']}] {c['u']}")
+        if c['b'] and not c['b'].startswith('<'): print(f"    {c['b'][:200]}")
 
     browser.close()
     print("\nDone.")

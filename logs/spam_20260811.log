@@ -1,0 +1,71 @@
+2026-08-11 11:37:26.825 | INFO     | src.proxy_manager:__init__:15 - [ProxyManager] Loaded 2 proxies
+2026-08-11 11:37:27.947 | INFO     | src.engine:_task:23 - [Engine] Starting BachHoaXanh (VN)
+2026-08-11 11:37:27.986 | INFO     | src.engine:_task:23 - [Engine] Starting Pharmacity (VN)
+2026-08-11 11:37:28.705 | INFO     | src.engine:_task:23 - [Engine] Starting LongChau (VN)
+2026-08-11 11:37:29.650 | INFO     | src.engine:_task:23 - [Engine] Starting TGDD (VN)
+2026-08-11 11:37:31.515 | SUCCESS  | src.base:run:40 - [LongChau] #1 ✅ 0586522907
+2026-08-11 11:37:36.334 | SUCCESS  | src.base:run:40 - [BachHoaXanh] #1 ✅ 0586522907
+2026-08-11 11:37:49.544 | SUCCESS  | src.base:run:40 - [TGDD] #1 ✅ 0586522907
+2026-08-11 11:38:06.067 | DEBUG    | src.vn.pharmacity:send:151 - [Pharmacity] Error: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("span:has-text('Đăng nhập'), div[class*='cursor-pointer']:has-text('Đăng nhập')").first
+    - locator resolved to <div class="flex w-[116px] cursor-pointer items-center gap-1 text-content-neutral-invert-strong">…</div>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    54 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div data-state="open" class="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/50 backdrop-blur-none md:flex md:justify-center md:items-center">…</div> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+2026-08-11 11:38:06.067 | WARNING  | src.base:run:43 - [Pharmacity] #1 ❌ 0586522907
+2026-08-11 11:38:06.076 | INFO     | src.engine:_print_summary:54 - [Engine] Done. Total success=3/4 for 0586522907
+2026-08-11 11:39:32.488 | INFO     | src.proxy_manager:__init__:15 - [ProxyManager] Loaded 2 proxies
+2026-08-11 11:39:33.044 | INFO     | src.engine:_task:23 - [Engine] Starting TGDD (VN)
+2026-08-11 11:39:33.260 | INFO     | src.engine:_task:23 - [Engine] Starting BachHoaXanh (VN)
+2026-08-11 11:39:34.986 | INFO     | src.engine:_task:23 - [Engine] Starting LongChau (VN)
+2026-08-11 11:39:35.149 | INFO     | src.engine:_task:23 - [Engine] Starting Pharmacity (VN)
+2026-08-11 11:39:36.791 | SUCCESS  | src.base:run:40 - [LongChau] #1 ✅ 0586522907
+2026-08-11 11:39:41.132 | SUCCESS  | src.base:run:40 - [BachHoaXanh] #1 ✅ 0586522907
+2026-08-11 11:39:51.563 | SUCCESS  | src.base:run:40 - [TGDD] #1 ✅ 0586522907
+2026-08-11 11:40:25.611 | SUCCESS  | src.base:run:40 - [Pharmacity] #1 ✅ 0586522907
+2026-08-11 11:40:25.613 | INFO     | src.engine:_print_summary:54 - [Engine] Done. Total success=4/4 for 0586522907
+2026-08-11 11:46:58.841 | INFO     | src.proxy_manager:__init__:15 - [ProxyManager] Loaded 2 proxies
+2026-08-11 11:46:59.315 | INFO     | src.engine:_task:23 - [Engine] Starting TGDD (VN)
+2026-08-11 11:47:00.401 | INFO     | src.engine:_task:23 - [Engine] Starting LongChau (VN)
+2026-08-11 11:47:00.899 | INFO     | src.engine:_task:23 - [Engine] Starting BachHoaXanh (VN)
+2026-08-11 11:47:00.932 | INFO     | src.engine:_task:23 - [Engine] Starting Pharmacity (VN)
+2026-08-11 11:47:01.645 | INFO     | src.engine:_task:23 - [Engine] Starting DienmayXanh (VN)
+2026-08-11 11:47:02.998 | SUCCESS  | src.base:run:40 - [LongChau] #1 ✅ 0586522907
+2026-08-11 11:47:12.437 | SUCCESS  | src.base:run:40 - [BachHoaXanh] #1 ✅ 0586522907
+2026-08-11 11:47:17.394 | WARNING  | src.base:run:43 - [TGDD] #1 ❌ 0586522907
+2026-08-11 11:47:22.809 | SUCCESS  | src.base:run:40 - [DienmayXanh] #1 ✅ 0586522907
+2026-08-11 11:47:53.278 | SUCCESS  | src.base:run:40 - [Pharmacity] #1 ✅ 0586522907
+2026-08-11 11:47:53.278 | INFO     | src.engine:_print_summary:54 - [Engine] Done. Total success=4/5 for 0586522907
+2026-08-11 15:25:41.025 | INFO     | src.proxy_manager:__init__:15 - [ProxyManager] Loaded 2 proxies
+2026-08-11 15:25:41.687 | INFO     | src.engine:_task:23 - [Engine] Starting Pharmacity (VN)
+2026-08-11 15:25:41.790 | INFO     | src.engine:_task:23 - [Engine] Starting BachHoaXanh (VN)
+2026-08-11 15:25:42.754 | INFO     | src.engine:_task:23 - [Engine] Starting TGDD (VN)
+2026-08-11 15:25:42.841 | INFO     | src.engine:_task:23 - [Engine] Starting LongChau (VN)
+2026-08-11 15:25:43.020 | INFO     | src.engine:_task:23 - [Engine] Starting DienmayXanh (VN)
+2026-08-11 15:25:45.333 | SUCCESS  | src.base:run:40 - [LongChau] #1 ✅ 0586522907
+2026-08-11 15:26:04.170 | SUCCESS  | src.base:run:40 - [BachHoaXanh] #1 ✅ 0586522907
+2026-08-11 15:26:12.982 | SUCCESS  | src.base:run:40 - [TGDD] #1 ✅ 0586522907
+2026-08-11 15:26:13.072 | SUCCESS  | src.base:run:40 - [DienmayXanh] #1 ✅ 0586522907
+2026-08-11 15:26:46.200 | SUCCESS  | src.base:run:40 - [Pharmacity] #1 ✅ 0586522907
+2026-08-11 15:26:46.201 | INFO     | src.engine:_print_summary:54 - [Engine] Done. Total success=5/5 for 0586522907
