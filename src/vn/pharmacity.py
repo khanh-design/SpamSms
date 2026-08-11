@@ -65,10 +65,24 @@ class PharmacitySpammer(BaseSpammer):
                 page.on("response", on_resp)
 
                 page.goto(self._HOME_URL, wait_until="domcontentloaded", timeout=30000)
-                time.sleep(3)
+                time.sleep(2)
 
-                # Click user/login icon at top-right (coordinate ~1245, 78)
-                page.mouse.click(1245, 78)
+                # Press Escape to dismiss any campaign popup
+                page.keyboard.press("Escape")
+                time.sleep(1)
+
+                # Click "Đăng nhập" user icon — wait for it to appear first
+                login_btn = page.locator("span:has-text('Đăng nhập')").first
+                try:
+                    login_btn.wait_for(state="visible", timeout=8000)
+                    login_btn.click()
+                except Exception:
+                    # Fallback: JS click
+                    page.evaluate("""() => {
+                        for (const el of document.querySelectorAll('span')) {
+                            if (el.textContent.trim() === 'Đăng nhập') { el.click(); return; }
+                        }
+                    }""")
                 time.sleep(2)
 
                 # Use exact placeholder to avoid matching the search bar
@@ -78,10 +92,10 @@ class PharmacitySpammer(BaseSpammer):
                     return False
 
                 # Fill phone — must use type() to trigger React onChange events
-                # fill() bypasses React event system, causing silent form failure
                 phone_inp.click()
                 phone_inp.type(formatted, delay=50)
                 time.sleep(0.5)
+
 
                 # Click submit / Tiếp tục
                 for sel in ["button:has-text('Tiếp tục')", "button:has-text('Đăng nhập')", "button[type='submit']"]:
