@@ -1,63 +1,56 @@
-"""Test DienmayXanh — same MWG platform as TGDD."""
-import time
-from playwright.sync_api import sync_playwright
+"""
+Test MyVinmec detail + check Playwright error in EXE context.
+"""
+import sys, httpx, warnings, os
+warnings.filterwarnings("ignore")
+sys.path.insert(0, ".")
 
 PHONE = "0586522907"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True, args=["--no-sandbox","--disable-blink-features=AutomationControlled"])
-    ctx = browser.new_context(
-        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        locale="vi-VN", viewport={"width":1280,"height":720},
-    )
-    ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
-    page = ctx.new_page()
+# ── MyVinmec detail ───────────────────────────────────────────────
+print("[1] MyVinmec detail")
+try:
+    with httpx.Client(timeout=8, verify=False) as c:
+        r = c.post("https://www.vinmec.com/api/v1/auth/otp/send",
+            json={"phone": PHONE},
+            headers={"content-type": "application/json", "User-Agent": UA,
+                     "origin": "https://www.vinmec.com"})
+    print(f"  Status: {r.status_code}  Headers: {dict(r.headers)}")
+    print(f"  Body: '{r.text[:300]}'")
+except Exception as e:
+    print(f"  ERROR: {e}")
 
-    api_calls = []
-    def on_resp(resp):
-        u = resp.url
-        if "dienmayxanh" in u and not any(x in u for x in [".js",".css",".png",".jpg",".woff"]):
-            try: body = resp.text()[:400]
-            except: body = ""
-            api_calls.append({"s": resp.status, "u": u[:150], "b": body})
-    page.on("response", on_resp)
+# ── More candidates ───────────────────────────────────────────────
+print("\n[2] More candidates")
+more = [
+    ("NowFood",   "https://gappapi.delivery.now.vn/api/identity/auth/request_otp",
+     {"phone": "84" + PHONE[1:], "platform": "web"}, {"x-foody-client-id": "1", "x-foody-client-type": "1"}),
+    ("Winmart",   "https://winmart.vn/api/user/sendOTP",
+     {"phoneNumber": PHONE}, {}),
+    ("Baemin",    "https://gw.baemin.com/api/v2/consumer/auth/sendOTP",
+     {"phoneNumber": "84" + PHONE[1:]}, {"appVersion": "5.0.0", "platform": "web"}),
+    ("BHXFood",   "https://apibhx.tgdd.vn/api-gateway/v1/user/otp/send",
+     {"phone": PHONE}, {}),
+    ("NganLuong", "https://www.nganluong.vn/nl/ajax/resend_otp",
+     {"phone": PHONE}, {}),
+]
+for name, url, body, extra in more:
+    hdrs = {"content-type": "application/json", "User-Agent": UA, **extra}
+    try:
+        with httpx.Client(timeout=5, verify=False) as c:
+            r = c.post(url, json=body, headers=hdrs)
+        ok = r.status_code < 400
+        print(f"  {'✅' if ok else '❌'} {name:10} [{r.status_code}] {r.text[:100]}")
+    except Exception as e:
+        print(f"  💥 {name:10} ERROR: {str(e)[:60]}")
 
-    page.goto("https://www.dienmayxanh.com/", wait_until="domcontentloaded", timeout=20000)
-    time.sleep(4)
-
-    # Close popup banner (same MWG pattern as TGDD)
-    popup_close = page.locator(".popup-banner [class*='close']").first
-    if popup_close.count() > 0:
-        popup_close.click(force=True)
-        time.sleep(1)
-        print("Closed popup")
-
-    # Click Đăng nhập header button (same coords as TGDD ~757, 75)
-    page.mouse.click(757, 75)
-    time.sleep(3)
-    print(f"URL after click: {page.url}")
-    page.screenshot(path="dmx_login.png")
-
-    # Fill phone
-    phone_inp = page.locator("input[type='tel']").first
-    print(f"Phone input visible: {phone_inp.count() > 0 and phone_inp.is_visible()}")
-
-    if phone_inp.count() > 0 and phone_inp.is_visible():
-        phone_inp.click()
-        phone_inp.type(PHONE, delay=50)
-        time.sleep(0.5)
-        btn = page.locator("button:has-text('TIẾP TỤC'), button:has-text('Tiếp tục')").first
-        if btn.count() > 0 and btn.is_visible():
-            btn.click()
-            print("Clicked Tiếp Tục")
-        time.sleep(5)
-        page.screenshot(path="dmx_after_submit.png")
-
-    otp_calls = [c for c in api_calls if any(k in c["u"].lower() for k in ["verify","otp","login","getverify","sessions","auth"])]
-    print(f"\nOTP/Auth calls ({len(otp_calls)}):")
-    for c in otp_calls[:10]:
-        print(f"  [{c['s']}] {c['u']}")
-        if c['b'] and not c['b'].startswith('<'): print(f"    {c['b'][:200]}")
-
-    browser.close()
-    print("\nDone.")
+# ── Playwright env check ──────────────────────────────────────────
+print("\n[3] Playwright browser path check")
+pw_path = os.path.join(os.environ.get("LOCALAPPDATA", ""), "ms-playwright")
+print(f"  LOCALAPPDATA: {os.environ.get('LOCALAPPDATA', 'NOT SET')}")
+print(f"  Playwright path: {pw_path}")
+print(f"  Exists: {os.path.exists(pw_path)}")
+if os.path.exists(pw_path):
+    browsers = os.listdir(pw_path)
+    print(f"  Browsers installed: {browsers}")

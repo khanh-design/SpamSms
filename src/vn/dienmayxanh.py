@@ -1,4 +1,4 @@
-"""
+﻿"""
 DienmayXanh (Điện Máy Xanh) OTP spammer — same MWG platform as TGDD.
 Flow: homepage → close popup → click Đăng nhập → fill phone → TIẾP TỤC → OTP sent.
 API: GET /lich-su-mua-hang/LoginV2/GetVerifyCode?pn={phone}&op=1
@@ -36,7 +36,14 @@ class DienmayxanhSpammer(BaseSpammer):
             with sync_playwright() as p:
                 browser = p.chromium.launch(
                     headless=True,
-                    args=["--no-sandbox", "--disable-blink-features=AutomationControlled"],
+                    args=[
+                        "--no-sandbox",
+                        "--disable-gpu",
+                        "--disable-dev-shm-usage",
+                        "--disable-blink-features=AutomationControlled",
+                        "--disable-extensions",
+                        "--no-first-run",
+                    ],
                 )
                 ctx = browser.new_context(
                     user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",

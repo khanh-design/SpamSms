@@ -1,4 +1,4 @@
-"""
+﻿"""
 Pharmacity VN OTP spammer — Browser automation with Playwright.
 Flow: click user icon → fill phone → check terms checkbox → Tôi đồng ý → OTP sent.
 API: pmc-ecm-auth-api/api/authenticator/customer/send-otp (reCAPTCHA v3 auto)
@@ -37,7 +37,14 @@ class PharmacitySpammer(BaseSpammer):
             with sync_playwright() as p:
                 browser = p.chromium.launch(
                     headless=True,
-                    args=["--no-sandbox", "--disable-blink-features=AutomationControlled"],
+                    args=[
+                        "--no-sandbox",
+                        "--disable-gpu",
+                        "--disable-dev-shm-usage",
+                        "--disable-blink-features=AutomationControlled",
+                        "--disable-extensions",
+                        "--no-first-run",
+                    ],
                 )
                 ctx = browser.new_context(
                     user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
@@ -67,15 +74,26 @@ class PharmacitySpammer(BaseSpammer):
                 page.goto(self._HOME_URL, wait_until="domcontentloaded", timeout=30000)
                 time.sleep(2)
 
-                # Press Escape to dismiss any campaign popup
+                # Aggressively close any popup/overlay (Traphaco banner, etc.)
                 page.keyboard.press("Escape")
-                time.sleep(1)
+                time.sleep(0.5)
+                # JS: remove all fixed full-screen overlay divs
+                page.evaluate("""
+                    () => {
+                        // Remove backdrop overlays
+                        document.querySelectorAll('[class*="fixed inset-0"]').forEach(el => el.remove());
+                        // Click any close button in modals
+                        const closeBtn = document.querySelector('[data-state="open"] button, .modal button[aria-label*="close"], button[aria-label*="Close"]');
+                        if (closeBtn) closeBtn.click();
+                    }
+                """)
+                time.sleep(0.5)
 
                 # Click "Đăng nhập" user icon — wait for it to appear first
                 login_btn = page.locator("span:has-text('Đăng nhập')").first
                 try:
                     login_btn.wait_for(state="visible", timeout=8000)
-                    login_btn.click()
+                    login_btn.click(force=True)
                 except Exception:
                     # Fallback: JS click
                     page.evaluate("""() => {
@@ -85,14 +103,17 @@ class PharmacitySpammer(BaseSpammer):
                     }""")
                 time.sleep(2)
 
+                # Remove overlays again after login panel might add new ones
+                page.evaluate("document.querySelectorAll('[class*=\"fixed inset-0\"]').forEach(el => { if (!el.querySelector('input')) el.remove(); })")
+
                 # Use exact placeholder to avoid matching the search bar
                 phone_inp = page.locator("input[placeholder='Nhập số điện thoại']").first
                 if phone_inp.count() == 0 or not phone_inp.is_visible():
                     browser.close()
                     return False
 
-                # Fill phone — must use type() to trigger React onChange events
-                phone_inp.click()
+                # Fill phone with force=True to bypass any remaining overlay
+                phone_inp.click(force=True)
                 phone_inp.type(formatted, delay=50)
                 time.sleep(0.5)
 
